@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+// Equipment is character agnostic, both PC and NPC will have
 public class Equipment : MonoBehaviour {
 
     //public Item weapon;
@@ -14,17 +15,22 @@ public class Equipment : MonoBehaviour {
     //1: helmet
     //2: chest
     //3: leg
-    public GameObject[] equips;
+    public const int SlotCount = 4;
+
+    // Can edit in inspector, this is a terrible method, need to improve
+    public GameObject[] equips = new GameObject[SlotCount];
     public bool[] equipped;
 
-	// Use this for initialization
-	void Start () {
-        equips = new GameObject[4];
-        equipped = new bool[4];
-        for(int i = 0; i < 4; i++)
+	// awake is better than start because reasons
+	void Awake () {
+        if (equips == null || equips.Length != SlotCount)
         {
-            equips[i] = null;
-            equipped[i] = false;
+            System.Array.Resize(ref equips, SlotCount);
+        }
+        equipped = new bool[SlotCount];
+        for(int i = 0; i < SlotCount; i++)
+        {
+            equipped[i] = equips[i] != null;
         }
 	}
 	

@@ -27,7 +27,7 @@ public class Inventory : MonoBehaviour {
         if (itemScript.equippable)
         {
             Debug.Log("Found equippable item");
-            Equipment equips = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<Equipment>();
+            Equipment equips = GetComponentInParent<PlayerVars>().GetComponentInChildren<Equipment>();
             //if we don't already have something in that slot
             //Debug.Log("got component");
             if (equips.equips[itemScript.equipLocation] == null)

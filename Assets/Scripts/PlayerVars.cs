@@ -17,7 +17,8 @@ public class PlayerVars : MonoBehaviour {
 	// Use this for initialization
 	void Start () {
         body = new Body();
-        equips = GameObject.FindGameObjectWithTag("Player").GetComponentInChildren<Equipment>();
+        // each character uses its own equipment (null if it has none)
+        equips = GetComponentInChildren<Equipment>();
     }
 	
 	// Update is called once per frame
@@ -53,14 +54,16 @@ public class PlayerVars : MonoBehaviour {
     int doDamage()
     {
         float damage = 0.0f;
-        if(equips.equipped[0])
+        // use weapon damage if we have
+        if(equips != null && equips.equipped[0])
         {
             Debug.Log("Attacking with weapon");
             damage = (strength + equips.equips[0].GetComponent<Item>().damage) * (Random.Range(.25f, 4));
         }
-        //if (has weapon) {do shit}
-        //else
-        damage = strength * (Random.Range(.25f, 4));
+        // and throw hands if not. should prob introduce skills with an "unarmed" skill
+        else {
+            damage = strength * (Random.Range(.25f, 4));
+        }
         return Mathf.FloorToInt(damage);
     }
 
