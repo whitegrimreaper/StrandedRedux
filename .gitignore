@@ -49,3 +49,7 @@ sysinfo.txt
 
 # Crashlytics generated file
 crashlytics-build.properties
+
+# Unity 6 per-user and generated files
+[Uu]ser[Ss]ettings/
+*.slnx
